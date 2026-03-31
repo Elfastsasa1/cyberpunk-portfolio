@@ -1,0 +1,387 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Core palette (5 colors total) */
+  --bg-black: #0a0a0a;
+  --fg-near: #e8f6f6;
+  --neon-cyan: #00fff7;
+  --neon-magenta: #ff00ff;
+  --neon-yellow: #ffe600;
+
+  /* Map to design tokens */
+  --background: var(--bg-black);
+  --foreground: var(--fg-near);
+  --primary: var(--neon-cyan);
+  --primary-foreground: var(--bg-black);
+  --secondary: color-mix(in oklch, var(--neon-magenta) 10%, black);
+  --secondary-foreground: var(--fg-near);
+  --accent: var(--neon-yellow);
+  --accent-foreground: var(--bg-black);
+  --border: color-mix(in oklch, var(--neon-cyan) 20%, white 20%, black);
+  --input: color-mix(in oklch, var(--neon-cyan) 20%, black);
+  --ring: var(--neon-cyan);
+
+  /* Radii */
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Map font tokens: body/mono -> JetBrains, headings via custom token */
+  --font-sans: var(--font-jetbrains-mono);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-headings: var(--font-orbitron);
+
+  /* Expose utility colors */
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-yellow: var(--neon-yellow);
+  --bg-black: var(--bg-black);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Utility classes mapped to tokens */
+.text-neon-cyan {
+  color: var(--neon-cyan);
+}
+.text-neon-magenta {
+  color: var(--neon-magenta);
+}
+.text-neon-yellow {
+  color: var(--neon-yellow);
+}
+.text-bg-black {
+  color: var(--bg-black);
+}
+.bg-neon-cyan {
+  background-color: var(--neon-cyan);
+}
+.bg-neon-magenta {
+  background-color: var(--neon-magenta);
+}
+.bg-neon-yellow {
+  background-color: var(--neon-yellow);
+}
+
+.font-headings {
+  font-family: var(--font-headings), system-ui, sans-serif;
+}
+
+/* Neon grid background */
+.bg-cyber-grid {
+  background-image: linear-gradient(transparent 0 1px, transparent 1px),
+    repeating-linear-gradient(0deg, transparent 0 20px, rgba(0, 255, 247, 0.15) 20px 21px),
+    repeating-linear-gradient(90deg, transparent 0 20px, rgba(255, 0, 255, 0.12) 20px 21px);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  animation: gridPulse 10s linear infinite;
+}
+@keyframes gridPulse {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(20deg) brightness(1.15);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}
+
+/* Glitch effects */
+.glitch {
+  position: relative;
+  text-shadow: 0 0 8px rgba(0, 255, 247, 0.9), 0 0 24px rgba(255, 0, 255, 0.6);
+  animation: glitchShift 2.2s infinite;
+}
+.glitch-soft {
+  animation: glitchShift 4s infinite;
+}
+@keyframes glitchShift {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(0.5px, -0.5px);
+  }
+  40% {
+    transform: translate(-0.5px, 0.5px);
+  }
+  60% {
+    transform: translate(0.4px, 0.2px);
+  }
+  80% {
+    transform: translate(-0.3px, -0.4px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+.glitch-hover:hover {
+  animation: glitchShift 0.6s infinite;
+}
+
+/* Glow + glass */
+.neon-glow {
+  box-shadow: 0 0 12px rgba(0, 255, 247, 0.6), inset 0 0 12px rgba(255, 0, 255, 0.25);
+}
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 0 0 1px rgba(0, 255, 247, 0.15);
+}
+
+/* Inputs & buttons */
+.input-neon {
+  background: #0f0f0f;
+  border: 1px solid rgba(0, 255, 247, 0.25);
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  outline: none;
+}
+.input-neon:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 255, 247, 0.2);
+}
+.btn-neon {
+  background: var(--neon-cyan);
+  color: var(--bg-black);
+  padding: 0.625rem 0.9rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: transform .15s ease, background-color .2s ease;
+}
+.btn-neon:hover {
+  background: var(--neon-magenta);
+  transform: translateY(-1px);
+}
+.neon-link {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 255, 247, 0.3);
+}
+.neon-link:hover {
+  color: var(--neon-yellow);
+  border-color: rgba(255, 230, 0, 0.4);
+}
+
+/* Hologram portrait */
+.hologram-frame {
+  padding: 10px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 255, 247, 0.35);
+  background: radial-gradient(120% 120% at 10% 10%, rgba(0, 255, 247, 0.08), transparent 50%);
+  position: relative;
+}
+.hologram-image {
+  filter: saturate(0.8) contrast(1.1);
+  transform: translateZ(0);
+}
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 4px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.scanbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 247, 0.9), transparent);
+  animation: scan 1.6s linear infinite;
+}
+@keyframes scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Hex + rotation */
+.neon-hex::before,
+.neon-hex::after,
+.neon-hex {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 255, 247, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(0, 255, 247, 0.25);
+}
+.neon-hex::before {
+  transform: rotate(60deg);
+}
+.neon-hex::after {
+  transform: rotate(120deg);
+}
+.rotate-slow {
+  animation: rotate 20s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Badges */
+.neon-badge {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 0, 255, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 0, 255, 0.08), rgba(0, 255, 247, 0.06));
+  box-shadow: 0 0 16px rgba(255, 0, 255, 0.15);
+}
+
+/* Terminal */
+.terminal {
+  color: var(--foreground);
+}
+.ascii {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Neon underline */
+.neon-underline {
+  position: relative;
+}
+.neon-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.neon-underline:hover::after {
+  transform: scaleX(1);
+}
